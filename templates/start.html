@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Movie Picker</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 8%, rgba(255,255,255,0.25), transparent 9%),
+        radial-gradient(circle at 50% 35%, rgba(160,160,160,0.25), transparent 28%),
+        linear-gradient(180deg, #050505 0%, #111111 55%, #050505 100%);
+    color: white;
+    overflow: hidden;
+}
+
+.phone-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 24px;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    min-height: 720px;
+    border-radius: 42px;
+    padding: 70px 28px 45px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 35%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    box-shadow:
+        0 0 70px rgba(255,255,255,0.08),
+        inset 0 0 60px rgba(255,255,255,0.03);
+}
+
+.moon {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 80px;
+    background: radial-gradient(circle, #ffffff 0%, #e9eef3 45%, #8d949c 100%);
+    box-shadow:
+        0 0 35px rgba(255,255,255,0.95),
+        0 0 90px rgba(255,255,255,0.45);
+}
+
+.planet {
+    position: absolute;
+    width: 600px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top, #8d939c, #24262b 55%, #050505 75%);
+    left: 50%;
+    transform: translateX(-50%);
+    top: 235px;
+    opacity: 0.9;
+    filter: blur(0.2px);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    margin-top: 80px;
+}
+
+.label {
+    letter-spacing: 8px;
+    color: #cfcfcf;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    margin: 0 0 22px;
+}
+
+.tagline {
+    color: #d7d7d7;
+    font-size: 20px;
+    margin-bottom: 55px;
+}
+
+.description {
+    color: rgba(255,255,255,0.35);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 70px;
+}
+
+.start-btn {
+    display: inline-block;
+    width: 260px;
+    padding: 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffffff, #dfe8ef);
+    color: #111;
+    text-decoration: none;
+    font-size: 25px;
+    box-shadow: 0 0 35px rgba(255,255,255,0.35);
+    transition: 0.25s;
+}
+
+.start-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 55px rgba(255,255,255,0.6);
+}
+</style>
+</head>
+
+<body>
+<div class="phone-screen">
+    <div class="card">
+        <div class="moon"></div>
+        <div class="planet"></div>
+
+        <div class="content">
+            <div class="label">CINEMATIC INTELLIGENCE</div>
+            <h1>AI Movie Picker</h1>
+            <div class="tagline">Find the perfect movie based on your mood</div>
+
+            <div class="description">
+                A smart recommendation system that curates movies using
+                artificial intelligence, similarity matching, and your mood.
+            </div>
+
+            <a href="/recommend" class="start-btn">Start</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
