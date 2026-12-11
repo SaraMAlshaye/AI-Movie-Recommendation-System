@@ -1,50 +1,60 @@
 # AI Movie Recommendation System
 
-A Flask web application that recommends movies based on a user's selected mood and optional description.
+A small Flask web application that suggests movies based on a selected mood and an optional text description.
 
-## Overview
+> **Project note:** This repository is a fork of the original project by [saaraaldayel](https://github.com/saaraaldayel/ai.movie). The fork keeps that relationship visible. Changes made in this repository are documented in its commit history.
 
-The application uses a small movie dataset stored in `movies.csv`. It combines each movie's genre and mood-related text, converts that text into numerical features with Scikit-learn's `CountVectorizer`, and ranks movies using cosine similarity. The app returns up to five recommendations with links to search for each title on IMDb.
+## What it does
 
-## Features
+- Lets the user choose a mood: Happy, Sad, Dark, Emotional, Exciting, or Funny.
+- Accepts an optional description of the type of movie the user wants.
+- Uses **CountVectorizer** to turn movie genre and mood text into numerical features.
+- Uses **cosine similarity** to rank matching movies.
+- Shows up to five relevant results with IMDb search links.
+- Displays a helpful message when no close match is found.
 
-- Mood-based movie recommendations
-- Optional text input to describe what the user wants to watch
-- Content-based similarity scoring using Scikit-learn
-- IMDb search links for recommended titles
-- Flask web interface with HTML templates
+## How it works
 
-## Tech Stack
+1. The application loads movie information from `movies.csv`.
+2. It combines each movie's genre and mood into a text feature.
+3. Scikit-learn's `CountVectorizer` creates a numerical representation of those features.
+4. The user's selected mood and optional description are transformed using the same vectorizer.
+5. Cosine similarity ranks the movies, and the application displays the closest matches.
+
+The recommendation logic is content-based. It does not use a trained machine-learning model or learn from user ratings.
+
+## Tech stack
 
 - Python
 - Flask
 - Pandas
 - Scikit-learn
-- HTML templates
-- CSV dataset
+- HTML and CSS
+- CSV
 
-## Project Structure
+## Project structure
 
 ```text
 ai.movie/
 ├── app.py
 ├── movies.csv
 ├── requirements.txt
+├── .gitignore
 └── templates/
     ├── start.html
     └── index.html
 ```
 
-## Run Locally
+## Run locally
 
-### 1. Clone this repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/SaraMAlshaye/ai.movie.git
 cd ai.movie
 ```
 
-### 2. Create and activate a virtual environment (recommended)
+### 2. Create a virtual environment
 
 Windows:
 
@@ -66,27 +76,24 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Start the application
+### 4. Run the application
 
 ```bash
 python app.py
 ```
 
-Open http://127.0.0.1:5000 in your browser.
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
-## How Recommendations Work
+## Current limitations
 
-1. The app reads movie records from `movies.csv`.
-2. It combines the genre and mood fields into a text feature for each movie.
-3. `CountVectorizer` converts those features into numerical vectors.
-4. Cosine similarity is used to rank the movies against the user's input.
-5. The app displays up to five movie titles with IMDb search links.
+- The sample dataset contains 20 movies, so recommendations are limited by the available records.
+- Matching is based on the genre and mood text in the CSV file.
+- The optional description can improve text matching, but the system does not understand natural language semantically.
+- IMDb links open a title search; the application does not fetch movie details from IMDb.
 
-## Current Scope and Possible Improvements
+## Possible future improvements
 
-This repository is an early-stage project. Potential next steps include expanding and validating the dataset, improving how free-text descriptions affect ranking, adding movie posters and metadata, validating user input, writing automated tests, and deploying the app.
-
-## Attribution
-
-This repository is a fork of the original project by [saaraaldayel](https://github.com/saaraaldayel/ai.movie). The fork relationship preserves the connection to the original work. Any additional changes made in this repository should be documented clearly.
-
+- Expand and validate the movie dataset.
+- Add movie posters and additional metadata.
+- Add automated tests and deploy the application.
+- Explore richer text representations for more flexible recommendations.
